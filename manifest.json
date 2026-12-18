@@ -2,15 +2,30 @@
   "id": "./",
   "name": "BLOCK MASTER – GLOBAL PUZZLE",
   "short_name": "Block Master",
-  "description": "A colorful block puzzle game with challenges, rewards and fun modes.",
-  "start_url": "./",
-  "scope": "./",
+  "description": "A fun and exciting global block puzzle game featuring colorful blocks, challenging levels, smooth animations and enjoyable gameplay.",
+  "start_url": "/block-master-game/",
+  "scope": "/block-master-game/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#10172d",
-  "theme_color": "#10172d",
+  "background_color": "#ffffff",
+  "theme_color": "#111827",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
-  ]
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "games"
+  ],
+  "dir": "ltr",
+  "lang": "en"
 }

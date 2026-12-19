@@ -1,15 +1,15 @@
-
 {
   "id": "/block-master-game/",
-  "name": "BLOCK MASTER – GLOBAL PUZZLE",
+  "name": "BLOCK MASTER – Puzzle Adventure",
   "short_name": "Block Master",
-  "description": "A fun and exciting global block puzzle game featuring colorful blocks, challenging levels, smooth animations and enjoyable gameplay.",
+  "description": "Block Master V13 — a premium block puzzle adventure with 200 levels across Ocean, Flower, Animal and Magic worlds, challenges, trophies, daily rewards and offline play.",
   "start_url": "/block-master-game/",
   "scope": "/block-master-game/",
   "display": "standalone",
+  "display_override": ["standalone", "fullscreen"],
   "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#111827",
+  "background_color": "#04121f",
+  "theme_color": "#0b1228",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -25,7 +25,8 @@
     }
   ],
   "categories": [
-    "games"
+    "games",
+    "puzzle"
   ],
   "dir": "ltr",
   "lang": "en"

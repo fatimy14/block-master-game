@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#082a44">
+<meta name="theme-color" content="#0b1228">
 <meta name="description" content="Block Master — a premium block puzzle adventure with 200 levels across four worlds, challenges, trophies and daily rewards.">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json?v=13">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=13">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=13">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon-v13.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Block Master">
@@ -33,7 +34,6 @@ body{
   background:radial-gradient(circle at 82% 4%,color-mix(in srgb,var(--accent2) 32%,transparent) 0,transparent 38%),
              radial-gradient(circle at 8% 70%,color-mix(in srgb,var(--accent) 20%,transparent) 0,transparent 42%),
              linear-gradient(150deg,var(--bg1),var(--bg2) 58%,var(--bg3));
-  background-attachment:fixed;
   display:flex;justify-content:center;
   transition:background .5s ease;
   overflow-x:hidden;
@@ -61,10 +61,10 @@ small{font-size:10px}
 .brand span{color:var(--accent)}
 .brand small{display:block;font-size:8px;letter-spacing:3px;color:var(--muted);font-weight:900;margin-top:1px}
 .top-actions{display:flex;align-items:center;gap:7px}
-.coin-pill{display:flex;align-items:center;gap:5px;background:#00000038;border:1px solid var(--line);padding:7px 11px;border-radius:999px;font-weight:900;font-size:13px;white-space:nowrap}
+.coin-pill{display:flex;align-items:center;gap:5px;background:#00000038;border:1px solid var(--line);padding:8px 12px;border-radius:999px;font-weight:900;font-size:14px;white-space:nowrap}
 .coin-pill b{color:var(--gold)}
-.lvl-pill{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#05182a;font-weight:1000;font-size:11px;padding:7px 10px;border-radius:999px;white-space:nowrap}
-.icon-btn{width:38px;height:38px;border-radius:12px;background:#ffffff10;border:1px solid var(--line);font-size:17px;display:flex;align-items:center;justify-content:center}
+.lvl-pill{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#05182a;font-weight:1000;font-size:12px;padding:8px 11px;border-radius:999px;white-space:nowrap}
+.icon-btn{width:40px;height:40px;border-radius:12px;background:#ffffff10;border:1px solid var(--line);font-size:18px;display:flex;align-items:center;justify-content:center}
 .icon-btn:active{transform:scale(.94)}
 
 /* ---------- generic ---------- */
@@ -298,7 +298,8 @@ small{font-size:10px}
 @keyframes flash-pop{20%{opacity:1;transform:translate(-50%,-50%) scale(.8)}48%{opacity:1;transform:translate(-50%,-50%) scale(2.2)}100%{opacity:0;transform:translate(-50%,-50%) scale(3.6)}}
 .blast-word{position:absolute;z-index:12;left:50%;top:42%;transform:translate(-50%,-50%) scale(.3);font-size:clamp(18px,5.6vw,32px);font-weight:1000;font-style:italic;color:#fff;text-shadow:0 2px 0 #ffb22c,0 0 14px #48eaff,2px 4px 0 #7b3cff;white-space:nowrap;animation:blast-word-pop 1.65s cubic-bezier(.2,1.5,.4,1) forwards}
 @keyframes blast-word-pop{20%{opacity:1;transform:translate(-50%,-50%) scale(1.18) rotate(-5deg)}70%{opacity:1;transform:translate(-50%,-75%) scale(1) rotate(3deg)}100%{opacity:0;transform:translate(-50%,-110%) scale(.8)}}
-.blast-layer{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.blast-layer{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden;contain:layout style paint}
+.gem-flight,.blast-flash,.blast-ring,.coin-fly{will-change:transform,opacity;backface-visibility:hidden}
 .blast-ring{position:absolute;width:20%;aspect-ratio:1;border:4px solid #fff;border-radius:50%;left:var(--x);top:var(--y);transform:translate(-50%,-50%) scale(.2);box-shadow:0 0 12px #fff,0 0 28px #40eaff,0 0 48px #b46aff;animation:ring-pop 1.7s ease-out forwards}
 .spark{position:absolute;left:var(--x);top:var(--y);width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,#fff,var(--c));box-shadow:0 0 8px #fff,0 0 18px var(--c),0 0 28px var(--c);animation:spark-fly 1.85s ease-out forwards}
 @keyframes ring-pop{0%{opacity:1;transform:translate(-50%,-50%) scale(.15)}35%{opacity:1}70%{opacity:.72}100%{transform:translate(-50%,-50%) scale(6.5);opacity:0}}
@@ -309,7 +310,7 @@ small{font-size:10px}
 @keyframes coin-pop{35%{transform:scale(1.5);color:#ffe58a;text-shadow:0 0 15px #ffd166}100%{transform:scale(1)}}
 .board.shake{animation:board-shake .28s ease}
 @keyframes board-shake{25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-2px)}}
-.celebration-layer{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.celebration-layer{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden;contain:layout style paint}
 .confetti{position:absolute;top:-18px;left:var(--x);width:9px;height:14px;background:var(--c);border-radius:2px;animation:confetti-fall var(--dur) linear forwards;animation-delay:var(--delay)}
 @keyframes confetti-fall{to{transform:translate(var(--drift),106vh) rotate(900deg);opacity:.15}}
 .confetti-emoji{position:absolute;top:-24px;left:var(--x);font-size:var(--sz);animation:confetti-fall var(--dur) linear forwards;animation-delay:var(--delay);filter:drop-shadow(0 2px 4px #0006)}
@@ -345,33 +346,212 @@ small{font-size:10px}
 @keyframes toast-out{to{opacity:0;transform:translateY(-10px)}}
 
 /* ---------- bottom nav ---------- */
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#06101fd9;backdrop-filter:blur(14px);border-top:1px solid #2c4a7355;padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#06101f;border-top:1px solid #2c4a7355;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 .bottom-nav .inner{display:grid;grid-template-columns:repeat(5,1fr);width:min(100%,540px);margin:0 auto}
 .navbtn{background:none;border:0;color:#8fa3c7;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 6px;border-radius:12px;font-size:8.5px;font-weight:900;letter-spacing:.3px;transition:color .2s}
 .navbtn i{font-style:normal;font-size:19px;line-height:1}
 .navbtn.active{color:var(--accent)}
 .navbtn.active i{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--accent) 70%,transparent))}
 .navbtn:active{transform:scale(.95)}
+
+/* ---------- readability and touch-target polish ---------- */
+.app{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+body.playing .app{padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+h2{font-size:21px}
+h3{font-size:15px}
+.btn{font-size:14px;padding:14px}
+.btn.sm{font-size:12px;padding:9px 13px}
+.btn.wide{padding:16px}
+.link{font-size:12px}
+.pill{font-size:11px}
+.chip{font-size:10px;padding:5px 9px}
+.kicker{font-size:10px}
+.footnote{font-size:11px}
+.section-head h3{font-size:15px}
+.section-head h2{font-size:21px}
+.stat b{font-size:18px}
+.stat small{font-size:9px}
+.hero p{font-size:13px}
+.hero-progress{font-size:11px}
+.quick{font-size:23px;padding:13px 7px}
+.quick span{font-size:12px}
+.quick small{font-size:9.5px}
+.world-card{padding:14px}
+.world-card .wc-icon{font-size:31px}
+.world-card .wc-info b{font-size:14px}
+.world-card .wc-info small{font-size:10px}
+.world-tab{font-size:12px;padding:9px 13px}
+.world-banner .wb-icon{font-size:44px}
+.world-banner .wb-info b{font-size:17px}
+.world-banner .wb-info small{font-size:11px}
+.levels-head{font-size:12px}
+.lvl{min-height:68px;padding:9px 2px 7px}
+.lvl .lvl-num{font-size:16px}
+.lvl .lvl-stars{font-size:9.5px;min-height:11px}
+.lvl .lvl-boss{font-size:10px}
+.seg button{font-size:11.5px;padding:10px 4px}
+.challenge{padding:12px}
+.challenge .ch-icon{font-size:26px}
+.challenge .ch-body b{font-size:13px}
+.challenge .ch-body small{font-size:10.5px}
+.challenge .ch-reward{font-size:10px}
+.ch-progress{font-size:9.5px}
+.world-block .wb-head{font-size:13px}
+.day-chip{font-size:9px;padding:9px 2px 7px}
+.day-chip b{font-size:15px}
+.day-chip .d-coin{font-size:9px}
+.mission{padding:11px}
+.mission .m-icon{font-size:23px}
+.mission .m-body b{font-size:12.5px}
+.mission .m-body small{font-size:10px}
+.ach{padding:12px}
+.ach .a-icon{width:42px;height:42px;font-size:22px}
+.ach .a-body b{font-size:13px}
+.ach .a-body small{font-size:10.5px}
+.ach .a-state{font-size:17px}
+.trophy{padding:11px 4px}
+.trophy .t-icon{font-size:27px}
+.trophy small{font-size:8.5px}
+.lb-row{font-size:12px;padding:10px 12px}
+.lb-rank{width:26px;font-size:13px}
+.lb-meta{font-size:9.5px}
+.notice{font-size:10.5px}
+.avatar{width:78px;height:78px;font-size:42px;border-radius:24px}
+.avatar .edit-dot{width:24px;height:24px;font-size:11px}
+.pf-info b{font-size:19px}
+.pf-info small{font-size:10.5px}
+.pf-xp{font-size:9.5px}
+.stat-grid .stat b{font-size:16px}
+.stat-grid .stat small{font-size:9px}
+.world-progress .wp-head{font-size:11px}
+.avatar-opt{font-size:30px}
+.avatar-opt .av-lock{font-size:9px}
+.field input{font-size:14px;padding:13px}
+.setting-row{font-size:13px;padding:13px 2px}
+.setting-row small{font-size:10px}
+.switch{min-width:72px;padding:9px 10px;font-size:11px}
+.label{font-size:10px;letter-spacing:1.8px}
+.game-title b{font-size:15px}
+.game-title small{font-size:10px}
+.game-tools .icon-btn{width:36px;height:36px;font-size:16px}
+.game-stats .stat b{font-size:16px}
+.mode{font-size:18px;padding:10px 2px}
+.mode small{font-size:9.5px}
+.objective{padding:12px 13px}
+.obj-top{font-size:12px}
+.obj-top b{font-size:13px}
+.obj-sub{font-size:10px}
+.cell{font-size:clamp(14px,4vw,26px)}
+.piece{min-height:88px}
+.shape{--mini:18px}
+.mini{width:var(--mini);height:var(--mini)}
+.hintline{font-size:12px}
+.power-btn{font-size:12px;padding:12px 8px}
+.modal h2{font-size:22px}
+.modal p{font-size:13px}
+.modal-icon{font-size:48px}
+.modal .reward-line{font-size:13px}
+.modal-stars{font-size:30px}
+.modal-actions{gap:8px}
+.toast{padding:11px 13px}
+.toast .t-ic{font-size:24px}
+.toast b{font-size:12.5px}
+.toast small{font-size:10.5px}
+.navbtn{font-size:10px;padding:9px 0 8px;gap:3px}
+.navbtn i{font-size:22px}
+
 @media (max-width:430px){
 .brand{font-size:18px}
 .brand small{letter-spacing:2px}
-.coin-pill{font-size:12px;padding:6px 9px}
-.lvl-pill{font-size:10px;padding:6px 9px}
-.icon-btn{width:34px;height:34px;font-size:15px}
+.coin-pill{font-size:12.5px;padding:6px 9px}
+.lvl-pill{font-size:10.5px;padding:6px 9px}
+.icon-btn{width:36px;height:36px;font-size:16px}
 }
 @media (max-width:380px){
-.brand{font-size:16px}
-.brand small{font-size:7px;letter-spacing:2px}
+.brand{font-size:16.5px}
+.brand small{font-size:8px;letter-spacing:2px}
 .coin-pill{padding:6px 8px;font-size:12px}
 .lvl-pill{font-size:10px;padding:6px 8px}
-.icon-btn{width:34px;height:34px}
+.icon-btn{width:35px;height:35px}
 }
 @media (max-width:360px){
 .lvl-pill{display:none}
-.brand{font-size:15px}
-.coin-pill{font-size:11px;padding:5px 7px}
-.icon-btn{width:32px;height:32px;font-size:14px}
-.levels{grid-template-columns:repeat(4,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.stat-grid{grid-template-columns:1fr 1fr}.brand{font-size:18px}}
+.brand{font-size:16px}
+.coin-pill{font-size:11.5px;padding:5px 7px}
+.icon-btn{width:34px;height:34px;font-size:15px}
+.levels{grid-template-columns:repeat(4,1fr)}.quick-grid{grid-template-columns:repeat(2,1fr)}.stat-grid{grid-template-columns:1fr 1fr}
+.stat small{font-size:8.5px;letter-spacing:.2px}}
+
+@media (min-width:600px){
+.app{width:min(100%,600px);padding:18px 20px calc(124px + env(safe-area-inset-bottom));gap:14px}
+body.playing .app{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.bottom-nav .inner{width:min(100%,600px)}
+.brand{font-size:23px}
+.brand small{font-size:10px;letter-spacing:3.5px}
+.coin-pill{font-size:15px;padding:9px 14px}
+.lvl-pill{font-size:13px;padding:9px 13px}
+.icon-btn{width:44px;height:44px;font-size:19px}
+h1{font-size:29px}
+h2{font-size:24px}
+h3{font-size:17px}
+.hero p{font-size:14px}
+.hero-progress{font-size:12px}
+.stat b{font-size:21px}
+.stat small{font-size:10px}
+.quick{font-size:26px;padding:15px 8px}
+.quick span{font-size:13px}
+.quick small{font-size:10.5px}
+.world-card .wc-info b{font-size:15px}
+.world-card .wc-info small{font-size:11px}
+.world-card .wc-icon{font-size:34px}
+.world-tab{font-size:13px;padding:10px 15px}
+.world-banner .wb-info b{font-size:19px}
+.world-banner .wb-info small{font-size:12px}
+.lvl{min-height:76px}
+.lvl .lvl-num{font-size:18px}
+.lvl .lvl-stars{font-size:10.5px}
+.challenge .ch-body b{font-size:14px}
+.challenge .ch-body small{font-size:11.5px}
+.challenge .ch-icon{font-size:29px}
+.mission .m-body b{font-size:13.5px}
+.mission .m-body small{font-size:11px}
+.ach .a-body b{font-size:14px}
+.ach .a-body small{font-size:11.5px}
+.ach .a-icon{width:46px;height:46px;font-size:24px}
+.trophy .t-icon{font-size:30px}
+.trophy small{font-size:9.5px}
+.lb-row{font-size:13px}
+.lb-meta{font-size:10.5px}
+.pf-info b{font-size:21px}
+.pf-info small{font-size:11.5px}
+.pf-xp{font-size:10.5px}
+.avatar{width:88px;height:88px;font-size:48px}
+.stat-grid .stat b{font-size:18px}
+.stat-grid .stat small{font-size:10px}
+.avatar-opt{font-size:34px}
+.field input{font-size:15px}
+.setting-row{font-size:14px}
+.setting-row small{font-size:11px}
+.navbtn{font-size:11px}
+.navbtn i{font-size:24px}
+.game-title b{font-size:17px}
+.game-title small{font-size:11px}
+.game-tools .icon-btn{width:40px;height:40px;font-size:17px}
+.game-stats .stat b{font-size:18px}
+.cell{font-size:clamp(18px,3.4vw,28px)}
+.shape{--mini:26px}
+.piece{min-height:112px}
+.obj-top{font-size:13px}
+.obj-top b{font-size:14px}
+.obj-sub{font-size:11px}
+.hintline{font-size:13px}
+.power-btn{font-size:13px;padding:13px 8px}
+.modal{width:min(100%,420px);padding:26px 24px}
+.modal p{font-size:14px}
+.modal h2{font-size:24px}
+.toast b{font-size:13.5px}
+.toast small{font-size:11px}
+}
 </style>
 </head>
 <body data-world="ocean">
@@ -767,6 +947,29 @@ function saveCore() {
   store.set(LS.stars, starsMap); store.set(LS.xp, xpTotal); store.set(LS.profile, profile);
 }
 function saveStats() { store.set(LS.stats, stats); }
+let coreSaveTimer = null, statsSaveTimer = null, dailySaveTimer = null, resetting = false;
+function scheduleCoreSave() {
+  if (coreSaveTimer) return;
+  coreSaveTimer = setTimeout(() => { coreSaveTimer = null; saveCore(); }, 400);
+}
+function scheduleStatsSave() {
+  if (statsSaveTimer) return;
+  statsSaveTimer = setTimeout(() => { statsSaveTimer = null; saveStats(); }, 700);
+}
+function scheduleDailySave() {
+  if (dailySaveTimer) return;
+  dailySaveTimer = setTimeout(() => { dailySaveTimer = null; if (daily) store.set(LS.daily, daily); }, 500);
+}
+function clearScheduledSaves() {
+  if (coreSaveTimer) { clearTimeout(coreSaveTimer); coreSaveTimer = null; }
+  if (statsSaveTimer) { clearTimeout(statsSaveTimer); statsSaveTimer = null; }
+  if (dailySaveTimer) { clearTimeout(dailySaveTimer); dailySaveTimer = null; }
+}
+function flushSaves() {
+  if (resetting) return;
+  clearScheduledSaves();
+  saveAll();
+}
 function saveAll() {
   saveCore(); saveStats();
   store.set(LS.ach, achievements); store.set(LS.trophies, trophies);
@@ -775,8 +978,9 @@ function saveAll() {
   store.set(LS.classicLevel, classicLevel);
 }
 function renderHeader() {
-  $('coinPill').textContent = fmt(coins);
-  $('playerPill').textContent = 'LV ' + playerLevel();
+  const coinText = fmt(coins), levelText = 'LV ' + playerLevel();
+  if ($('coinPill').textContent !== coinText) $('coinPill').textContent = coinText;
+  if ($('playerPill').textContent !== levelText) $('playerPill').textContent = levelText;
 }
 function award(c, x) {
   c = c || 0; x = x || 0;
@@ -971,7 +1175,7 @@ function bumpDaily(metric, amount) {
       m.progress = Math.min(m.target, m.progress + amount); changed = true;
     }
   });
-  if (changed) store.set(LS.daily, daily);
+  if (changed) scheduleDailySave();
 }
 function claimLogin() {
   ensureDaily();
@@ -1070,26 +1274,39 @@ function showCoinReward(cleared, amount) {
   const board = $('board'), boardRect = board.getBoundingClientRect(), coinStat = $('coins').getBoundingClientRect();
   const targetX = coinStat.left + coinStat.width / 2 - boardRect.left;
   const targetY = coinStat.top + coinStat.height / 2 - boardRect.top;
-  const cells = board.querySelectorAll('.cell');
+  const cells = boardCells.length ? boardCells : board.querySelectorAll('.cell');
   const count = Math.min(10, Math.max(3, amount));
+  const positions = [];
   for (let i = 0; i < count; i++) {
-    let cell = cells[i % Math.max(1, cleared.length)];
+    let cell = null;
     if (cleared.length) {
       const rc = cleared[i % cleared.length].split(',').map(Number);
       cell = cells[rc[0] * N + rc[1]];
+    } else {
+      cell = cells[i % Math.max(1, cells.length)];
     }
     const rect = cell ? cell.getBoundingClientRect() : boardRect;
+    positions.push({
+      sx: rect.left - boardRect.left + rect.width / 2 - 10,
+      sy: rect.top - boardRect.top + rect.height / 2 - 10,
+      tx: targetX - (rect.left - boardRect.left + rect.width / 2),
+      ty: targetY - (rect.top - boardRect.top + rect.height / 2)
+    });
+  }
+  const frag = document.createDocumentFragment();
+  positions.forEach((p, i) => {
     const coin = document.createElement('span');
     coin.className = 'coin-fly';
     coin.textContent = '🪙';
-    coin.style.setProperty('--sx', (rect.left - boardRect.left + rect.width / 2 - 10) + 'px');
-    coin.style.setProperty('--sy', (rect.top - boardRect.top + rect.height / 2 - 10) + 'px');
-    coin.style.setProperty('--tx', (targetX - (rect.left - boardRect.left + rect.width / 2)) + 'px');
-    coin.style.setProperty('--ty', (targetY - (rect.top - boardRect.top + rect.height / 2)) + 'px');
+    coin.style.setProperty('--sx', p.sx + 'px');
+    coin.style.setProperty('--sy', p.sy + 'px');
+    coin.style.setProperty('--tx', p.tx + 'px');
+    coin.style.setProperty('--ty', p.ty + 'px');
     coin.style.setProperty('--delay', (i * .075) + 's');
-    board.appendChild(coin);
+    frag.appendChild(coin);
     setTimeout(() => coin.remove(), 1900 + i * 75);
-  }
+  });
+  board.appendChild(frag);
   const total = $('coins');
   total.classList.remove('coin-total-pop'); void total.offsetWidth; total.classList.add('coin-total-pop');
   setTimeout(() => total.classList.remove('coin-total-pop'), 750);
@@ -1100,10 +1317,11 @@ function showBlast(lines, kind, cleared) {
   board.classList.remove('shake'); void board.offsetWidth; board.classList.add('shake');
   const layer = document.createElement('div');
   layer.className = 'blast-layer';
+  const frag = document.createDocumentFragment();
   const colors = kind === 'bomb' ? ['#ff5a36', '#ff9b38', '#fff0a0', '#ffffff']
     : kind === 'rainbow' ? ['#ff5c8a', '#ffb84d', '#fff36b', '#65f4ff', '#9a7cff', '#ff77d8']
     : ['#fff27a', '#65f4ff', '#ff77d8', '#ffffff', '#a4ff91', '#ffad55'];
-  const boardRect = board.getBoundingClientRect(), cells = board.querySelectorAll('.cell');
+  const boardRect = board.getBoundingClientRect(), cells = boardCells.length ? boardCells : board.querySelectorAll('.cell');
   cleared.forEach((key, i) => {
     const rc = key.split(',').map(Number), cell = cells[rc[0] * N + rc[1]];
     if (!cell) return;
@@ -1120,12 +1338,12 @@ function showBlast(lines, kind, cleared) {
     gem.style.animationDelay = (i % 5) * .012 + 's';
     if (kind === 'bomb') gem.style.background = 'linear-gradient(145deg,#fff0a0,#ff6b35 55%,#a51e16)';
     if (kind === 'rainbow') gem.style.background = 'linear-gradient(145deg,#fff,#ff75dc 30%,#65eaff 65%,#a0ff87)';
-    layer.appendChild(gem);
+    frag.appendChild(gem);
     const flash = document.createElement('i');
     flash.className = 'blast-flash';
     flash.style.left = x + 'px'; flash.style.top = y + 'px';
     flash.style.animationDelay = (i % 4) * .025 + 's';
-    layer.appendChild(flash);
+    frag.appendChild(flash);
     for (let j = 0; j < 9; j++) {
       const shard = document.createElement('i');
       shard.className = 'gem-shard';
@@ -1137,7 +1355,7 @@ function showBlast(lines, kind, cleared) {
       shard.style.setProperty('--dy', (Math.sin(angle) * dist - 18) + 'px');
       shard.style.setProperty('--rot', (180 + Math.random() * 540) + 'deg');
       shard.style.animationDelay = (i % 5) * .012 + 's';
-      layer.appendChild(shard);
+      frag.appendChild(shard);
     }
   });
   for (let k = 0; k < Math.max(30, lines * 22); k++) {
@@ -1148,7 +1366,7 @@ function showBlast(lines, kind, cleared) {
     s.style.setProperty('--dx', ((Math.random() - .5) * 240) + 'px');
     s.style.setProperty('--dy', ((Math.random() - .5) * 230) + 'px');
     s.style.setProperty('--c', colors[k % colors.length]);
-    layer.appendChild(s);
+    frag.appendChild(s);
   }
   const ringCount = Math.min(kind === 'bomb' ? 6 : kind === 'rainbow' ? 7 : 4, lines + 1 + (kind === 'line' ? 0 : 3));
   for (let k = 0; k < ringCount; k++) {
@@ -1157,12 +1375,13 @@ function showBlast(lines, kind, cleared) {
     ring.style.setProperty('--x', (20 + Math.random() * 60) + '%');
     ring.style.setProperty('--y', (20 + Math.random() * 60) + '%');
     ring.style.animationDelay = (k * .07) + 's';
-    layer.appendChild(ring);
+    frag.appendChild(ring);
   }
   const word = document.createElement('b');
   word.className = 'blast-word';
   word.textContent = kind === 'bomb' ? 'BOOM!' : kind === 'rainbow' ? 'RAINBOW!' : lines >= 3 ? 'MEGA BLAST!' : lines === 2 ? 'DOUBLE COMBO!' : 'GEM BLAST!';
-  layer.appendChild(word);
+  frag.appendChild(word);
+  layer.appendChild(frag);
   board.appendChild(layer);
   setTimeout(() => { layer.remove(); board.classList.remove('shake'); }, 2900);
 }
@@ -1631,11 +1850,26 @@ const MODE_LABEL = { classic: 'Classic', timed: 'Timed', endless: 'Endless', puz
 
 function quickGoal() { return 250 + (classicLevel - 1) * 180; }
 function puzzleTarget() { return 4 + Math.min(classicLevel - 1, 9); }
-function message(t) { $('message').textContent = t; }
-function addScore(n) { if (!n) return; score += n; if (score > best) best = score; bumpDaily('score', n); }
+const HUD = {};
+function cacheHud() {
+  ['score','coins','coinPill','moves','movesLabel','goalLabel','goalText','objLeft','objExtra','progress','message','gameMusic','gameSound','board','pieces'].forEach(id => { HUD[id] = $(id); });
+}
+function setText(el, value) {
+  if (!el) return;
+  const text = String(value);
+  if (el.textContent !== text) el.textContent = text;
+}
+function message(t) { setText(HUD.message || $('message'), t); }
+function addScore(n) {
+  if (!n) return;
+  score += n;
+  if (score > best) { best = score; scheduleCoreSave(); }
+  bumpDaily('score', n);
+}
 
 function beginRun() {
   runToken++;
+  if (!HUD.board) cacheHud();
   runActive = true; levelFinishing = false;
   grid = Array.from({ length: N }, () => Array(N).fill(''));
   score = 0; movesUsed = 0; linesTotal = 0; gemsTotal = 0; combosTotal = 0;
@@ -1646,7 +1880,7 @@ function beginRun() {
   applyTheme(w.id);
   stats.gamesPlayed++;
   bumpDaily('games', 1);
-  saveStats();
+  scheduleStatsSave();
   newPieces();
   drawBoard();
   renderGame();
@@ -1693,12 +1927,12 @@ function renderGame() {
   document.querySelectorAll('#gameModes .mode').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
 }
 function updateHUD() {
-  $('score').textContent = fmt(score);
-  $('coins').textContent = fmt(coins);
-  $('coinPill').textContent = fmt(coins);
-  if (mode === 'timed') { $('moves').textContent = Math.max(0, seconds); $('movesLabel').textContent = 'SECONDS'; }
-  else if (mode === 'adventure' && def && def.moves !== null) { $('moves').textContent = movesLeft; $('movesLabel').textContent = 'MOVES LEFT'; }
-  else { $('moves').textContent = movesUsed; $('movesLabel').textContent = 'MOVES'; }
+  setText(HUD.score, fmt(score));
+  setText(HUD.coins, fmt(coins));
+  setText(HUD.coinPill, fmt(coins));
+  if (mode === 'timed') { setText(HUD.moves, Math.max(0, seconds)); setText(HUD.movesLabel, 'SECONDS'); }
+  else if (mode === 'adventure' && def && def.moves !== null) { setText(HUD.moves, movesLeft); setText(HUD.movesLabel, 'MOVES LEFT'); }
+  else { setText(HUD.moves, movesUsed); setText(HUD.movesLabel, 'MOVES'); }
   let label = '🎯 OBJECTIVE', text = '', cur = 0, target = 1, extra = '';
   if (mode === 'adventure' && def) {
     label = '🎯 ' + def.name.toUpperCase();
@@ -1718,30 +1952,44 @@ function updateHUD() {
     label = '♾ ENDLESS MODE'; text = 'Survive the board';
     cur = Math.min(score, 1000); target = 1000; extra = fmt(score) + ' PTS';
   }
-  $('goalLabel').textContent = label;
-  $('goalText').textContent = text;
-  $('objLeft').textContent = fmt(cur) + ' / ' + fmt(target);
-  $('objExtra').textContent = extra;
-  $('progress').style.width = clamp(cur / target * 100, 0, 100) + '%';
-  const gm = $('gameMusic'); if (gm) gm.textContent = musicEnabled ? '🎹' : '🎵';
-  const gs = $('gameSound'); if (gs) gs.textContent = sound ? '🔊' : '🔇';
+  setText(HUD.goalLabel, label);
+  setText(HUD.goalText, text);
+  setText(HUD.objLeft, fmt(cur) + ' / ' + fmt(target));
+  setText(HUD.objExtra, extra);
+  const width = clamp(cur / target * 100, 0, 100) + '%';
+  if (HUD.progress.style.width !== width) HUD.progress.style.width = width;
+  setText(HUD.gameMusic, musicEnabled ? '🎹' : '🎵');
+  setText(HUD.gameSound, sound ? '🔊' : '🔇');
 }
-function drawBoard() {
-  const el = $('board');
+let boardCells = [];
+function ensureBoardCells() {
+  const el = HUD.board || $('board');
+  if (boardCells.length === N * N && boardCells[0].parentNode === el) return;
   el.querySelectorAll('.cell').forEach(n => n.remove());
+  boardCells = [];
   const frag = document.createDocumentFragment();
   for (let r = 0; r < N; r++) {
     for (let c = 0; c < N; c++) {
       const d = document.createElement('div');
-      d.className = 'cell' + (grid[r][c] ? ' on' : '');
-      d.textContent = grid[r][c] || '';
+      d.className = 'cell';
       d.dataset.r = r; d.dataset.c = c;
       d.onclick = () => onCell(r, c);
       frag.appendChild(d);
+      boardCells.push(d);
     }
   }
   const blast = el.querySelector('.blast-layer');
   if (blast) el.insertBefore(frag, blast); else el.appendChild(frag);
+}
+function drawBoard() {
+  ensureBoardCells();
+  for (let r = 0; r < N; r++) {
+    for (let c = 0; c < N; c++) {
+      const d = boardCells[r * N + c], value = grid[r][c] || '', on = !!value;
+      if (d.textContent !== value) d.textContent = value;
+      if (d.classList.contains('on') !== on) d.classList.toggle('on', on);
+    }
+  }
 }
 function drawPieces() {
   const el = $('pieces');
@@ -1754,7 +2002,7 @@ function drawPieces() {
       const w = Math.max.apply(null, s.map(p => p[1])) + 1;
       const shape = document.createElement('div');
       shape.className = 'shape';
-      shape.style.gridTemplateColumns = 'repeat(' + w + ',17px)';
+      shape.style.gridTemplateColumns = 'repeat(' + w + ',var(--mini,18px))';
       for (let r = 0; r < h; r++) {
         for (let c = 0; c < w; c++) {
           const x = document.createElement('i');
@@ -1827,7 +2075,7 @@ function handleClear(lines, cleared) {
   const gained = lines * 90 + (lines > 1 ? lines * 40 : 0);
   addScore(gained);
   const earned = lines * 2;
-  coins += earned; stats.coinsEarned += earned; saveCore();
+  coins += earned; stats.coinsEarned += earned; scheduleCoreSave();
   showBlast(lines, 'line', cleared.slice());
   playClear(lines);
   showCoinReward(cleared.slice(), earned);
@@ -2008,16 +2256,20 @@ function hint() {
   message('No space for these blocks — try a power-up.');
 }
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
-function startTimer() {
-  stopTimer();
-  seconds = 120;
-  if (mode !== 'timed') { updateHUD(); return; }
-  updateHUD();
+function resumeTimer() {
+  if (mode !== 'timed' || !runActive || timer || levelFinishing || seconds <= 0) return;
   timer = setInterval(() => {
     seconds--;
     updateHUD();
     if (seconds <= 0) { stopTimer(); finishQuick('TIME UP!'); }
   }, 1000);
+}
+function startTimer() {
+  stopTimer();
+  seconds = 120;
+  if (mode !== 'timed') { updateHUD(); return; }
+  updateHUD();
+  resumeTimer();
 }
 function finishQuick(reason) {
   if (!runActive) return;
@@ -2112,6 +2364,8 @@ function toggleAnimations() {
   renderSettings();
 }
 function resetProgress() {
+  resetting = true;
+  clearScheduledSaves();
   const keys = [LS.coins, LS.best, LS.legacyUnlocked, LS.legacyCurrent, LS.legacyMode, LS.legacyScore,
     LS.legacyLevel, LS.legacyGift, LS.unlocked, LS.current, LS.stars, LS.xp, LS.stats, LS.ach,
     LS.trophies, LS.daily, LS.challenges, LS.leaderboard, LS.classicLevel, LS.schema];
@@ -2236,11 +2490,37 @@ function bindEvents() {
   };
   $('modal').addEventListener('click', e => { if (e.target === $('modal')) closeModal(); });
   document.addEventListener('pointerdown', () => { audioReady(); }, { once: true });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) stopMusic(); else syncMusic(); });
-  window.addEventListener('pagehide', stopMusic);
-  window.addEventListener('pageshow', syncMusic);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (mode === 'timed' && runActive) stopTimer();
+      stopMusic(); stopDailyTicker(); flushSaves();
+    } else {
+      syncMusic(); startDailyTicker();
+      if (mode === 'timed' && runActive) resumeTimer();
+    }
+  });
+  window.addEventListener('pagehide', () => { if (mode === 'timed' && runActive) stopTimer(); stopDailyTicker(); stopMusic(); flushSaves(); });
+  window.addEventListener('pageshow', () => { syncMusic(); startDailyTicker(); if (mode === 'timed' && runActive) resumeTimer(); });
   window.addEventListener('blur', stopMusic);
   window.addEventListener('focus', syncMusic);
+}
+
+let dailyTicker = null;
+function startDailyTicker() {
+  if (dailyTicker) return;
+  dailyTicker = setInterval(() => {
+    if (document.hidden) return;
+    const prev = daily ? daily.date : null;
+    ensureDaily();
+    if (daily.date !== prev) {
+      renderHome();
+      if (currentView === 'challenges') renderChallenges();
+      if (currentView === 'worlds') renderWorlds();
+    }
+  }, 30000);
+}
+function stopDailyTicker() {
+  if (dailyTicker) { clearInterval(dailyTicker); dailyTicker = null; }
 }
 
 /* ================= init ================= */
@@ -2264,19 +2544,12 @@ function init() {
   migrateLegacy();
   document.body.classList.toggle('no-anim', !settings.animations);
   applyTheme(currentWorld().id);
+  cacheHud();
   bindEvents();
   renderAll();
   checkAchievements();
   saveAll();
-  setInterval(() => {
-    const prev = daily ? daily.date : null;
-    ensureDaily();
-    if (daily.date !== prev) {
-      renderHome();
-      if (currentView === 'challenges') renderChallenges();
-      if (currentView === 'worlds') renderWorlds();
-    }
-  }, 30000);
+  startDailyTicker();
 }
 
 /* debug hook (only with ?debug=1) */
@@ -2288,6 +2561,8 @@ if (location.search.indexOf('debug') >= 0) {
       coins, best, unlocked, currentLevel, classicLevel, starsMap, stats, xpTotal,
       playerLevel: playerLevel(), profile, settings, achievements, trophies, daily,
       leaderboard, challengesClaimed,
+      tickerActive: !!dailyTicker, savesPending: !!(coreSaveTimer || statsSaveTimer || dailySaveTimer),
+      boardCellCount: boardCells.length,
       run: {
         active: runActive, mode, level, score, movesUsed, linesTotal, gemsTotal,
         combosTotal, movesLeft, power, selected,
@@ -2316,7 +2591,7 @@ init();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=13', { scope: './' }).catch(() => {});
   });
 }
 </script>

@@ -1324,7 +1324,8 @@ function renderHome() {
   $('heroKicker').textContent = w.name.toUpperCase() + ' · V13';
   $('heroTitle').textContent = stats.levelsCompleted > 0 ? w.name : 'Your Puzzle Adventure';
   $('heroSub').textContent = w.tag + '. ' + stats.levelsCompleted + ' of ' + MAX_LEVELS + ' levels completed.';
-  $('continueBtn').textContent = '▶ ' + (stats.levelsCompleted > 0 ? 'CONTINUE' : 'START') + ' · LEVEL ' + clamp(unlocked, 1, MAX_LEVELS);
+  const contLevel = clamp(Math.min(unlocked, Math.max(1, currentLevel)), 1, MAX_LEVELS);
+  $('continueBtn').textContent = '▶ ' + (stats.levelsCompleted > 0 ? 'CONTINUE' : 'START') + ' · LEVEL ' + contLevel;
   $('heroProgress').style.width = (stats.levelsCompleted / MAX_LEVELS * 100) + '%';
   $('heroProgressText').textContent = stats.levelsCompleted + ' / ' + MAX_LEVELS + ' levels completed · ' + starsCount() + ' stars';
   $('homeBest').textContent = fmt(best);
@@ -2190,7 +2191,7 @@ function bindEvents() {
     if (act) { handleAction(act.dataset.action); return; }
   });
 
-  $('continueBtn').onclick = () => startAdventure(clamp(unlocked, 1, MAX_LEVELS));
+  $('continueBtn').onclick = () => startAdventure(clamp(Math.min(unlocked, Math.max(1, currentLevel)), 1, MAX_LEVELS));
   $('newBtn').onclick = () => {
     openModal({
       icon: '🚀', title: 'Start at level 1?',
@@ -2253,6 +2254,9 @@ function init() {
   if (!challengesClaimed || typeof challengesClaimed !== 'object' || Array.isArray(challengesClaimed)) challengesClaimed = {};
   if (!settings || typeof settings !== 'object') settings = { sound: true, music: false, animations: true };
   if (!profile || typeof profile.name !== 'string' || !profile.name.trim()) profile.name = 'Block Master';
+  const doneLevels = Object.keys(starsMap).filter(k => Number(starsMap[k]) > 0).length;
+  stats.levelsCompleted = Math.max(stats.levelsCompleted || 0, doneLevels);
+  stats.maxLevelReached = Math.max(stats.maxLevelReached || 1, unlocked);
   if (!profile.avatar) profile.avatar = '🦊';
   if (!AVATARS.some(a => a.e === profile.avatar)) profile.avatar = '🦊';
   if (typeof stats.levelsCompleted !== 'number') stats.levelsCompleted = 0;
